@@ -1,7 +1,7 @@
       ****************************************************************
       * LICENSED MATERIALS - PROPERTY OF IBM
       * "RESTRICTED MATERIALS OF IBM"
-      * (C) COPYRIGHT IBM CORPORATION 2018, 2019. ALL RIGHTS RESERVED
+      * (C) COPYRIGHT IBM CORPORATION 2021. ALL RIGHTS RESERVED
       * US GOVERNMENT USERS RESTRICTED RIGHTS - USE, DUPLICATION,
       * OR DISCLOSURE RESTRICTED BY GSA ADP SCHEDULE
       * CONTRACT WITH IBM CORPORATION
@@ -91,8 +91,21 @@
                10  CURRENT-SECOND          PIC 9(2).
                10  CURRENT-HNDSEC          PIC 9(2).
       *
-      * some comments
-      * some more comments
+       01  REPORT-TOTALS.
+           05  NUM-TRAN-RECS         PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-TRAN-ERRORS       PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-ADD-REQUESTS      PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-ADD-PROCESSED     PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-UPDATE-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-UPDATE-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-DELETE-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-DELETE-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-CRUNCH-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-CRUNCH-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-RPTALL-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-RPTALL-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-GEN-REQUESTS      PIC S9(9)   COMP-3  VALUE +0.
+           05  NUM-GEN-PROCESSED     PIC S9(9)   COMP-3  VALUE +0.
       *
        01  WS-FIELDS.
            05  WS-CUSTFILE-STATUS      PIC X(2)  VALUE SPACES.
@@ -116,22 +129,8 @@
        01  WORK-VARIABLES.
            05  I                     PIC S9(9)   COMP-3  VALUE +0.
            05  WORK-NUM              PIC S9(8)   COMP.
-      *
-       01  REPORT-TOTALS.
-           05  NUM-TRAN-RECS         PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-TRAN-ERRORS       PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-ADD-REQUESTS      PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-ADD-PROCESSED     PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-UPDATE-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-UPDATE-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-DELETE-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-DELETE-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-CRUNCH-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-CRUNCH-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-RPTALL-REQUESTS   PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-RPTALL-PROCESSED  PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-GEN-REQUESTS      PIC S9(9)   COMP-3  VALUE +0.
-           05  NUM-GEN-PROCESSED     PIC S9(9)   COMP-3  VALUE +0.
+
+
 
        COPY CUSTCOPY REPLACING ==:TAG:== BY ==WS-CUST==.
 
