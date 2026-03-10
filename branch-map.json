@@ -1,0 +1,14 @@
+{
+  "mono/main": {
+    "carddemo":    "main",
+    "zopeneditor": "main"
+  },
+  "mono/dev": {
+    "carddemo":    "main",
+    "zopeneditor": "main"
+  },
+  "mono/test": {
+    "carddemo":    "main",
+    "zopeneditor": "eclipse-main"
+  }
+}
